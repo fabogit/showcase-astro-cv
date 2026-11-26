@@ -1,56 +1,124 @@
-# Generate a cv from a template
+# showcase-astro-cv
 
-- The data is in `/public/example-template.json` to customize edit the fields
+> A fast static curriculum vitae and personal portfolio website powered by the Astro 5 web framework, Tailwind CSS 3, and component-driven static site generation (SSG).
 
-- Also update the images in `/public/images/`
+**Inception (First Commit):** `2022-11-25` • **Batch / Horizon:** `batch-2021-2022` • **Architecture Domain:** `Static Site Generation / Astro & Vercel`
 
-# Welcome to [Astro](https://astro.build)
+---
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/s/github/withastro/astro/tree/latest/examples/basics)
+## 📌 Architecture & Overview
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`astro-cv` is a performance-optimized curriculum vitae static website engineered with Astro 5 and Tailwind CSS. Leveraging Astro's zero-JavaScript-by-default architecture, the application compiles all presentation components down to pure static HTML and CSS at build time, yielding near-perfect Core Web Vitals and instant first contentful paint (FCP).
 
-![basics](https://user-images.githubusercontent.com/4677417/186188965-73453154-fdec-4d6b-9c34-cb35c248ae5b.png)
-
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+The project is structured into atomic layout and presentation components isolating distinct professional resume sections: contact information, work experience, academic education, spoken languages, soft skills, technical proficiencies, and legal clauses.
 
 ```
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
++-------------------------------------------------------------------------+
+|                               astro-cv                                  |
+|                                                                         |
+|  [ User Browser / Search Engine ]                                       |
+|         |                                                               |
+|         | HTTP GET / (Static HTML/CSS - 0kb JS)                         |
+|         v                                                               |
+|  +--------------------+                                                 |
+|  | src/pages/index.astro                                                |
+|  +---------+----------+                                                 |
+|            |                                                            |
+|            v                                                            |
+|  +--------------------+                                                 |
+|  | Layout.astro       | (Root HTML5 Shell & Metadata)                   |
+|  +---------+----------+                                                 |
+|            |                                                            |
+|            +-----------------------+-----------------------+            |
+|            |                       |                       |            |
+|            v                       v                       v            |
+|  +--------------------+  +--------------------+  +--------------------+ |
+|  | Info.astro         |  | Work.astro         |  | School.astro       | |
+|  | (Contact & Links)  |  | (Employment Hist.) |  | (Degrees & MIT)    | |
+|  +--------------------+  +--------------------+  +--------------------+ |
+|            |                       |                       |            |
+|            v                       v                       v            |
+|  +--------------------+  +--------------------+  +--------------------+ |
+|  | Language.astro     |  | Soft.astro         |  | It.astro           | |
+|  | (Spoken Langs)     |  | (Soft Skills)      |  | (Tech Proficiencies| |
+|  +--------------------+  +--------------------+  +--------------------+ |
++-------------------------------------------------------------------------+
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+* **Context:** Personal developer resume and online portfolio crafted to demonstrate modern Static Site Generation (SSG), atomic component decomposition, and zero-runtime overhead styling.
+* **Key Patterns:**
+  * **Zero-JS Island Architecture:** Complete generation of static semantic HTML with zero clientside JavaScript execution.
+  * **Componentized Resume Schema:** Modular division of CV domains across dedicated `.astro` files.
+  * **Atomic Tailwind Integration:** Global CSS utility orchestration powered by `@astrojs/tailwind`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+---
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 🛠 Tech Stack
 
-## 🧞 Commands
+* **SSG Engine & Framework:** Astro ^5.16.7
+* **CSS Framework:** Tailwind CSS ^3.4.1, `@astrojs/tailwind` ^6.0.2
+* **Runtime & Package Management:** Node.js (>= 18), npm
+* **Deployment Target:** Vercel / Cloudflare Pages / GitHub Pages
 
-All commands are run from the root of the project, from a terminal:
+---
 
-| Command                | Action                                             |
-| :--------------------- | :------------------------------------------------- |
-| `npm install`          | Installs dependencies                              |
-| `npm run dev`          | Starts local dev server at `localhost:3000`        |
-| `npm run build`        | Build your production site to `./dist/`            |
-| `npm run preview`      | Preview your build locally, before deploying       |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro preview` |
-| `npm run astro --help` | Get help using the Astro CLI                       |
+## ✨ Features & Endpoints
 
-## 👀 Want to learn more?
+* **Lightning-Fast Static Delivery:** Sub-second page loads with zero hydration penalty.
+* **Responsive Visual Hierarchy:** Tailored grid and flexbox layouts optimized for mobile, tablet, and widescreen viewports.
+* **Modular CV Sections:** Granular components covering Work Experience, Academic Background, Spoken Languages, and Technical Competencies.
+* **SEO & Social Sharing Tags:** OpenGraph and Twitter card meta tag configurations in `Layout.astro`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Resume Component Structure
+
+| Component | Path | Description |
+|---|---|---|
+| `Layout` | `src/layouts/Layout.astro` | Root HTML shell, favicon, SEO meta tags, and global fonts. |
+| `Info` | `src/components/Info.astro` | Personal bio, location, contact coordinates, and social handles. |
+| `Work` | `src/components/Work.astro` | Chronological professional work history and responsibilities. |
+| `School` | `src/components/School.astro` | Academic milestones, degrees, and certifications. |
+| `Language` | `src/components/Language.astro` | Spoken language proficiencies and CEFR levels. |
+| `Soft` | `src/components/Soft.astro` | Interpersonal and organizational soft skill badges. |
+| `It` | `src/components/It.astro` | Technical skill matrices, frameworks, and tooling. |
+| `Legal` | `src/components/Legal.astro` | Data processing consent clauses (GDPR compliance). |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+* Node.js `>= 18.14.0`
+* npm `>= 9.0.0`
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/fabogit/showcase-astro-cv.git
+cd showcase-astro-cv
+
+# Install dependencies
+npm install
+```
+
+### Running the Application
+
+```bash
+# Start Astro local development server (default port: 4321)
+npm run dev
+
+# Build production static bundle (outputs to dist/)
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+Open [http://localhost:4321](http://localhost:4321) in your browser to inspect the CV.
+
+---
+
+## 📄 License & Author
+
+Developed by [@fabogit](https://github.com/fabogit).
