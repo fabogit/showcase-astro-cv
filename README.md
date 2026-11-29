@@ -1,4 +1,4 @@
-# showcase-astro-cv
+# astro-cv
 
 > A fast static curriculum vitae and personal portfolio website powered by the Astro 5 web framework, Tailwind CSS 3, and component-driven static site generation (SSG).
 
@@ -14,7 +14,7 @@ The project is structured into atomic layout and presentation components isolati
 
 ```
 +-------------------------------------------------------------------------+
-|                               astro-cv                                  |
+|                                astro-cv                                 |
 |                                                                         |
 |  [ User Browser / Search Engine ]                                       |
 |         |                                                               |
